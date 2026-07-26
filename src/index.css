@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #071426;
+  --color-navy-900: #0b2341;
+  --color-navy-800: #12375f;
+  --color-navy-700: #1b4b7a;
+  --color-navy-600: #286aa5;
+  --color-gold-400: #f4c86a;
+  --color-gold-500: #e9ad38;
+  --color-gold-600: #bf7d16;
+  --color-cream-50: #fbfaf6;
+  --color-cream-100: #f3efe5;
+  --color-ink-900: #121d2c;
+  --color-ink-700: #344054;
+  --color-ink-500: #667085;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink-700);
+    background: var(--color-cream-50);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  /* Visible keyboard focus everywhere */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-400);
+    color: var(--color-navy-950);
+  }
+
+  section {
+    position: relative;
+  }
+}
+
+@layer utilities {
+  .rule-accent {
+    position: relative;
+    display: inline-block;
+  }
+  .rule-accent::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 34px;
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--color-gold-500), #f7d989);
+    box-shadow: 42px 0 0 -1px rgba(233, 173, 56, .28);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .premium-grid {
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .glass-card {
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.07);
+    box-shadow: 0 24px 80px rgba(0,0,0,.18);
+    backdrop-filter: blur(18px);
+  }
+
+  .premium-shadow {
+    box-shadow:
+      0 1px 2px rgba(7,20,38,.04),
+      0 18px 55px rgba(7,20,38,.10);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
