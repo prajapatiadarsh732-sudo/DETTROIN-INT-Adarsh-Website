@@ -10,7 +10,6 @@ import WhyChooseUs from "./components/sections/WhyChooseUs";
 import Facilities from "./components/sections/Facilities";
 import CoreValues from "./components/sections/CoreValues";
 import Testimonials from "./components/sections/Testimonials";
-import Gallery from "./components/sections/Gallery";
 import FAQ from "./components/sections/FAQ";
 import Contact from "./components/sections/Contact";
 
@@ -29,7 +28,6 @@ export default function App() {
         <Facilities />
         <CoreValues />
         <Testimonials />
-        <Gallery />
         <FAQ />
         <Contact />
       </main>

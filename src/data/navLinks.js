@@ -14,6 +14,5 @@ export const navLinks = [
     ],
   },
   { label: "Facilities", href: "#facilities" },
-  { label: "Gallery", href: "#gallery" },
   { label: "Contact", href: "#contact" },
 ];

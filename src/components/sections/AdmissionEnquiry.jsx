@@ -108,6 +108,7 @@ export default function AdmissionEnquiry() {
 
     setIsSubmitting(true);
 
+    // Replace this timeout with your real API request.
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);
@@ -119,17 +120,17 @@ export default function AdmissionEnquiry() {
     `group flex min-h-12 items-center gap-3 rounded-xl border bg-white px-4 text-sm text-slate-900 shadow-sm transition-all duration-200 ${
       hasError
         ? "border-red-400 ring-4 ring-red-100"
-        : "border-slate-200 hover:border-slate-300 focus-within:border-emerald-600 focus-within:ring-4 focus-within:ring-emerald-500/15"
+        : "border-slate-200 hover:border-slate-300 focus-within:border-amber-500 focus-within:ring-4 focus-within:ring-amber-100"
     }`;
 
   return (
     <section
       id="admission"
-      className="relative isolate overflow-hidden bg-emerald-950 py-16 sm:py-20 lg:py-24"
+      className="relative isolate overflow-hidden bg-slate-950 py-16 sm:py-20 lg:py-24"
     >
       {/* Background decoration */}
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_top_left,rgba(245,158,11,0.25),transparent_40%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.30),transparent_40%)]" />
-      <div className="absolute inset-0 -z-10 opacity-[0.05] [background-image:linear-gradient(rgba(255,255,255,.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.8)_1px,transparent_1px)] [background-size:42px_42px]" />
+      <div className="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_top_left,rgba(245,158,11,0.20),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(59,130,246,0.18),transparent_34%)]" />
+      <div className="absolute inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.8)_1px,transparent_1px)] [background-size:42px_42px]" />
 
       <Container>
         <div className="grid items-stretch gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
@@ -139,71 +140,68 @@ export default function AdmissionEnquiry() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55 }}
-            className="relative overflow-hidden rounded-[2rem] border border-emerald-400/20 bg-emerald-900/40 p-7 text-white shadow-2xl backdrop-blur-md sm:p-9 lg:p-10"
+            className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.06] p-7 text-white shadow-2xl backdrop-blur-sm sm:p-9 lg:p-10"
           >
             <div className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-amber-400/20 blur-3xl" />
 
-            <div className="relative z-10">
-              {/* Admissions Open Badge with Pitch Black Text */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-400 bg-amber-400 px-4 py-2 text-xs uppercase tracking-[0.16em] shadow-md">
-                <Sparkles size={14} className="text-slate-950 fill-current" />
-                <span className="text-slate-950 font-black tracking-widest">
-                  Admissions Open 2026–2027
-                </span>
+            <div className="relative">
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/25 bg-amber-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-amber-300">
+                <Sparkles size={15} />
+                Admissions Open 2026–2027
               </div>
 
               <h2 className="mt-7 max-w-xl text-3xl font-black leading-tight sm:text-4xl lg:text-[3.25rem]">
-                Start your child&apos;s{" "}
+                Start your child&apos;s
                 <span className="block text-amber-400">learning journey</span>
                 with confidence.
               </h2>
 
-              <p className="mt-5 max-w-xl text-sm leading-7 text-emerald-100/90 sm:text-base">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
                 Complete the admission enquiry form and our admissions
                 counsellor will contact you within 24 hours.
               </p>
 
               <div className="mt-8 space-y-4">
-                <div className="flex items-start gap-4 rounded-2xl border border-emerald-400/20 bg-emerald-950/50 p-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-400 text-slate-950 font-bold shadow-md">
+                <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-400 text-slate-950">
                     <School size={21} />
                   </span>
                   <div>
                     <p className="font-bold text-white">Choose the right class</p>
-                    <p className="mt-1 text-sm leading-6 text-emerald-200/80">
+                    <p className="mt-1 text-sm leading-6 text-slate-400">
                       Enquiries are available from Play Group to 10th Standard.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 rounded-2xl border border-emerald-400/20 bg-emerald-950/50 p-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-800/60 text-amber-300">
+                <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-amber-300">
                     <Clock3 size={21} />
                   </span>
                   <div>
                     <p className="font-bold text-white">Quick follow-up</p>
-                    <p className="mt-1 text-sm leading-6 text-emerald-200/80">
+                    <p className="mt-1 text-sm leading-6 text-slate-400">
                       The admissions team will respond through phone or email.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 border-t border-emerald-800/80 pt-6">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">
+              <div className="mt-8 border-t border-white/10 pt-6">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
                   Simple admission process
                 </p>
 
-                <div className="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-200">
-                  <span className="rounded-full bg-emerald-900/80 border border-emerald-700/60 px-3.5 py-1.5">
+                <div className="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-300">
+                  <span className="rounded-full bg-white/10 px-3 py-1.5">
                     Fill enquiry
                   </span>
                   <ArrowRight size={16} className="text-amber-400" />
-                  <span className="rounded-full bg-emerald-900/80 border border-emerald-700/60 px-3.5 py-1.5">
+                  <span className="rounded-full bg-white/10 px-3 py-1.5">
                     Get a call
                   </span>
                   <ArrowRight size={16} className="text-amber-400" />
-                  <span className="rounded-full bg-emerald-900/80 border border-emerald-700/60 px-3.5 py-1.5">
+                  <span className="rounded-full bg-white/10 px-3 py-1.5">
                     Visit school
                   </span>
                 </div>
@@ -217,7 +215,7 @@ export default function AdmissionEnquiry() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-2xl sm:p-7 lg:p-8"
+            className="rounded-[2rem] border border-white/70 bg-slate-50 p-5 shadow-2xl shadow-black/25 sm:p-7 lg:p-8"
           >
             <div className="mb-7 flex items-start justify-between gap-5">
               <div>
@@ -287,7 +285,7 @@ export default function AdmissionEnquiry() {
                     <div className={inputContainerClass(errors.studentName)}>
                       <User
                         size={18}
-                        className="shrink-0 text-slate-400 transition-colors group-focus-within:text-emerald-600"
+                        className="shrink-0 text-slate-400 transition-colors group-focus-within:text-amber-600"
                       />
                       <input
                         id="studentName"
@@ -312,7 +310,7 @@ export default function AdmissionEnquiry() {
                     <div className={inputContainerClass(errors.parentName)}>
                       <User
                         size={18}
-                        className="shrink-0 text-slate-400 transition-colors group-focus-within:text-emerald-600"
+                        className="shrink-0 text-slate-400 transition-colors group-focus-within:text-amber-600"
                       />
                       <input
                         id="parentName"
@@ -337,7 +335,7 @@ export default function AdmissionEnquiry() {
                     <div className={inputContainerClass(errors.phone)}>
                       <Phone
                         size={18}
-                        className="shrink-0 text-slate-400 transition-colors group-focus-within:text-emerald-600"
+                        className="shrink-0 text-slate-400 transition-colors group-focus-within:text-amber-600"
                       />
                       <input
                         id="phone"
@@ -364,7 +362,7 @@ export default function AdmissionEnquiry() {
                     <div className={inputContainerClass(errors.email)}>
                       <Mail
                         size={18}
-                        className="shrink-0 text-slate-400 transition-colors group-focus-within:text-emerald-600"
+                        className="shrink-0 text-slate-400 transition-colors group-focus-within:text-amber-600"
                       />
                       <input
                         id="email"
@@ -389,13 +387,13 @@ export default function AdmissionEnquiry() {
                     <div className={inputContainerClass(errors.className)}>
                       <GraduationCap
                         size={18}
-                        className="shrink-0 text-slate-400 transition-colors group-focus-within:text-emerald-600"
+                        className="shrink-0 text-slate-400 transition-colors group-focus-within:text-amber-600"
                       />
                       <select
                         id="className"
                         value={form.className}
                         onChange={handleChange("className")}
-                        className="w-full cursor-pointer bg-transparent outline-none text-slate-900"
+                        className="w-full cursor-pointer bg-transparent outline-none"
                       >
                         <option value="">Select a class</option>
                         {classOptions.map((option) => (
@@ -419,10 +417,10 @@ export default function AdmissionEnquiry() {
                         (Optional)
                       </span>
                     </label>
-                    <div className="group flex gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-sm transition-all duration-200 hover:border-slate-300 focus-within:border-emerald-600 focus-within:ring-4 focus-within:ring-emerald-500/15">
+                    <div className="group flex gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-sm transition-all duration-200 hover:border-slate-300 focus-within:border-amber-500 focus-within:ring-4 focus-within:ring-amber-100">
                       <MessageSquare
                         size={18}
-                        className="mt-0.5 shrink-0 text-slate-400 transition-colors group-focus-within:text-emerald-600"
+                        className="mt-0.5 shrink-0 text-slate-400 transition-colors group-focus-within:text-amber-600"
                       />
                       <textarea
                         id="message"
